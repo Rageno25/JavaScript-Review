@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <title>DOM Practice</title>
+    </head>
+    <body>
+        <button class="button-9a">9a</button>
+        <button class="button-9b">9b</button>
+        <p>
+            <button class="button-heads" onclick="
+                document.querySelector('.label-choice').textContent = 'You chose: heads'
+            ">heads</button>
+            <button class="button-tails" onclick="
+                document.querySelector('.label-choice').textContent = 'You chose: tails'
+            ">tails</button>
+            <p class="label-choice"></p>
+        </p>
+
+        <p>
+            <input type="text" class="input-name" placeholder="Name" onkeydown="
+                if(event.key === 'Enter')  printName();
+            ">
+            <button onclick="
+                printName();
+            ">Submit</button>
+            <p class="label-name"></p>
+        </p>
+        <script>
+            console.log(document.querySelector('.button-9a'));
+            document.querySelector('.button-9b').textContent = '9b done!';
+
+            function printName(){
+                let value = document.querySelector('.input-name');
+                document.querySelector('.label-name').textContent = `Your name is: ${value.value}`;
+            }
+            
+        </script>
+    </body>
+</html>

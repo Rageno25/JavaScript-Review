@@ -1,0 +1,82 @@
+<html>
+    <head>
+        <title>Booleans</title>
+    </head>
+    <body>
+        <p>
+            Rock Paper Scissors
+        </p>
+        <p>
+            <button onclick="
+                let p2 = generateOpponent();
+                compareValues('rock', p2);
+            ">Rock</button>
+            <button onclick="
+                p2 = generateOpponent();
+                compareValues('paper', p2);
+            ">Paper</button>
+            <button onclick="
+                p2 = generateOpponent();
+                compareValues('scissors', p2);
+            ">Scissors</button>
+            <button onclick="
+                resetScore();
+            ">Reset Score</button>
+        </p>
+        <script>
+            //Default Operator ||
+            // null || Initializer
+            const scores = JSON.parse(localStorage.getItem('scores')) || {
+                wins: 0,
+                lose: 0,
+                tie: 0
+            }
+
+            function generateOpponent() {
+                let randomNum = Math.random();
+                let opponentPick = 1;
+
+                if(randomNum >= 0.66) {
+                    opponentPick = 'paper';
+                } else if(randomNum >= 0.33) {
+                    opponentPick = 'scissors';
+                } else {
+                    opponentPick = 'rock';
+                }
+
+                return opponentPick;
+            }
+
+            function compareValues(p1, p2) {
+                //Check for Win Conditions
+                if((p1 === 'rock' && p2 === 'scissors') || 
+                   (p1 === 'scissors' && p2 === 'paper') || 
+                   (p1 === 'paper' && p2 === 'rock')) {
+                    scores.wins++;
+                    alert(`You picked ${p1}. Computer picked ${p2}. You win. \nScore: Wins: ${scores.wins} Lose: ${scores.lose} Tie ${scores.tie}`);
+
+                //Check for Lose Conditions
+                } else if((p2 === 'rock' && p1 === 'scissors') || 
+                          (p2 === 'scissors' && p1 === 'paper') || 
+                          (p2 === 'paper' && p1 === 'rock')) {
+                    scores.lose++;
+                    alert(`You picked ${p1}. Computer picked ${p2}. You lose. \nScore: Wins: ${scores.wins} Lose: ${scores.lose} Tie ${scores.tie}`);
+
+                } else {
+                    scores.tie++;
+                    alert(`You picked ${p1}. Computer picked ${p2}. You tied. \nScore: Wins: ${scores.wins} Lose: ${scores.lose} Tie ${scores.tie}`);
+                }
+
+                localStorage.setItem('scores', JSON.stringify(scores));
+            }
+
+            function resetScore(){
+                scores.wins = 0;
+                scores.tie = 0;
+                scores.lose = 0;
+                localStorage.removeItem('scores');
+            }
+
+        </script>
+    </body>
+</html>

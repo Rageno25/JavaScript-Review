@@ -1,0 +1,73 @@
+<html>
+    <head>
+        <title>Calculator</title>
+        <link rel="stylesheet" href=".\css\10i.css">
+    </head>
+    <body>
+        <p class="input-label"></p>
+        <p>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(1);
+            ">1</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(2);
+            ">2</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(3);
+            ">3</button>
+            <button class="js-operator-button" onclick="
+                labelElement.textContent = addToString('+');
+            ">+</button>
+        </p>
+        <p>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(4);
+            ">4</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(5);
+            ">5</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(6);
+            ">6</button>
+            <button class="js-operator-button" onclick="
+                labelElement.textContent = addToString('-');
+            ">-</button>
+        </p>
+        <p>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(7);
+            ">7</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(8);
+            ">8</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(9);
+            ">9</button>
+            <button class="js-operator-button" onclick="
+                labelElement.textContent = addToString('*');
+            ">*</button>
+        </p>
+        <p>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString(0);
+            ">0</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString('.');
+            ">.</button>
+            <button class="js-number-button" onclick="
+                labelElement.textContent = addToString('=');             
+            ">=</button>
+            <button class="js-operator-button" onclick="
+                labelElement.textContent = addToString('/');
+            ">/</button>
+        </p>
+        <p>
+            <button class="js-clear-button" onclick="
+                labelElement.textContent = addToString('Clear');
+            ">Clear</button>
+        </p>
+        <script src=".\js\10i.js">
+            
+        </script>
+    </body>
+</html>

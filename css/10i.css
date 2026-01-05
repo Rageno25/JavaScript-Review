@@ -1,0 +1,46 @@
+button{
+    height: 60px;
+    width: 60px;
+    border-radius: 60px;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.js-number-button{
+    background-color: rgb(51, 51, 51);
+    color: white;
+}
+
+.js-operator-button{
+    background-color: rgb(254, 160, 10);
+    color: white;
+}
+
+.js-clear-button{
+    font-size: 17px;
+    background-color: rgb(51, 51, 51);
+    color: white;
+}
+
+.input-label{
+    color: white;
+    font-size: 45px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+p{
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+
+body{
+    font-family: Arial;
+    background-color: rgb(0, 0, 0);
+}

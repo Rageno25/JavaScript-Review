@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>Exercises</title>
+        <style>
+            .js-button{
+                background-color: gray
+            }
+
+            .is-toggled{
+                background-color: blue;
+            }
+        </style>
+    </head>
+    <body>
+        <button class="js-button">Test</button>
+        <p>
+            <button class="js-button gaming-button" onclick="
+                    clickedButton('gaming-button');
+                ">Gaming</button>
+            <button class="js-button music-button" onclick="
+                    clickedButton('music-button');
+            ">Music</button>
+            <button class="js-button tech-button" onclick="
+                    clickedButton('tech-button');
+            ">Tech</button>
+        </p>
+        <script>
+            const buttonElement = document.querySelector('.js-button');
+            console.log(buttonElement.classList.contains('js-button'));
+
+            function clickedButton(className){
+                const buttonElement = document.querySelector(`.${className}`);
+
+                if(!buttonElement.classList.contains('is-toggled') && 
+                    document.querySelector('.is-toggled')
+                ){
+                    return;
+                }
+                console.log(document.querySelector('button').classList);
+
+                buttonElement.classList.contains('is-toggled') ? buttonElement.classList.remove('is-toggled') :
+                                                                  buttonElement.classList.add('is-toggled');
+
+                console.log(buttonElement.classList);
+            }
+        </script>
+    </body>
+</html>

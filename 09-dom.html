@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <title>DOM</title>
+    </head>
+    <body>
+        <p>YouTube Subscribe Button</p>
+        <p><button class="subscribe-button" onclick="
+            subscribeEvent();
+        ">Subscribe</button></p>
+        <p>Rock Paper Scissors</p>
+        <a class="rps-button" href=".\09-rps.html"
+        ">Click here</a>
+        <p>Amazon Shipping Calculator</p>
+        <p>Orders under $40 = +$10 shipping.</p>
+        <p>Orders over $40 = FREE shipping.</p>
+        <input type="number" placeholder="Cost of order" class="input-control" onkeydown="
+            isEnterKeyPressed(event);
+        ">
+        <button onclick="calculateCost()">Calculate</button>
+        <p class="total-label"></p>
+        <script>
+            function isEnterKeyPressed(event){
+                if(event.key === 'Enter') 
+                    calculateCost()
+            }
+
+            function subscribeEvent(){
+                const subscribeElem = document.querySelector('.subscribe-button');
+                subscribeElem.innerText === 'Subscribe' ? subscribeElem.innerHTML = 'Subscribed' : subscribeElem.innerHTML = 'Subscribe';
+            }
+            
+            function callRPS(){
+                const buttonElement = document.querySelector('.rps-button');
+            }
+
+            function calculateCost(){
+                const inputElement = document.querySelector('.input-control');
+                const labelElement = document.querySelector('.total-label');
+                
+                const value = Number(inputElement.value);
+
+                labelElement.textContent = value < 40 ? `$${value + 10}` : `$${value}`;
+            }
+
+            /*
+            console.log(document.querySelector('.button1'));
+            console.log(document.querySelector('.button1').innerHTML);
+            document.querySelector('.button1').innerHTML = 'Update the button';
+
+            const buttonElement = document.querySelector('.button2');
+            console.log(buttonElement);
+
+            //Access the title of the Document
+            console.log(document.title);
+
+            console.log(document.body);
+
+            //document.body.innerHTML = 'hello';
+            //document.title = 'Good job';
+            */
+        </script>
+    </body>
+</html>

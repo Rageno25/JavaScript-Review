@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+  <header>
+    <title class="title">12 - Advanced Functions</title>
+  </header>
+  <body>
+    <button onclick="
+      document.querySelector('button').innerText = 'Loading...';
+
+      setTimeout(function() {
+        document.querySelector('button').innerText = 'Finished!';
+      }, 1000);
+    ">Start!</button>
+
+    <div>
+      <button onclick="
+          clearTimeout(window.myTimeout);
+          const addedPart = document.querySelector('.added-part');
+          addedPart.innerText = 'Added';
+          window.myTimeout = setTimeout(function() {
+            addedPart.innerText = '';
+          }, 2000);
+      ">Add to cart</button>
+    </div>
+    <div class="added-part"></div>
+    <p>
+      <button class="increase-button" onclick="
+        count++;
+      ">+</button>
+      <button class="decrease-button" onclick="
+        if(count === 0){
+          return;
+        }
+        count--;
+      ">-</button>
+    </p>
+
+    <p>
+      <button class="click-button" onclick="">Click</button>
+    </p>
+    <script>
+      window.myTimeout = null;
+      let count = 0;
+
+      const eventListener = () => {
+        console.log('Button was clicked - event listener');
+      };
+      document.querySelector('.click-button').addEventListener('click', eventListener);
+
+      document.querySelector('.click-button').removeEventListener('click', eventListener);
+
+      document.querySelector('.click-button').addEventListener('click', () => {
+        console.log('Click2 - another event listener');
+      });
+      /*
+      //Functions as values
+      const num = 2;
+      //Anonymous function assigned to a variable
+      const function1 = function() {
+        console.log("Hello!");
+      }
+
+      console.log(function1); // Logs the function definition
+      console.log(typeof function1); // Logs "function"
+      function1(); // Calls the function and logs "Hello!"
+
+      const object1 = {
+        num: 2,
+        func: function() {
+          console.log("hello1111");
+        }
+      }
+
+      object1.func(); // Calls the method and logs "hello1111"
+
+      function display(param) {
+        console.log(param);
+      }
+
+      display(2);
+
+      function run(param) {
+        console.log('hello4');
+      }
+      //Passing callback function as an argument
+      run(function1()); // Passes function1 as an argument to run
+
+      //Asynchronous functions
+      setTimeout(function() {
+        console.log('timeout');
+        console.log('after timeout');
+      }, 3000);
+
+      console.log('next line');
+
+      setInterval(function() {
+        console.log('interval');
+      }, 3000);
+
+      console.log('next line 2');
+      */
+
+      //For each example
+      
+      /*[
+        'apple',
+        'banana',
+        'cherry'
+      ].forEach(function(value, index) {
+        if(value === 'banana') {
+          return; // Skip 'banana'
+        } else {
+          console.log(value, index);}
+      });
+
+      [
+        'apple',
+        'banana',
+        'cherry'
+      ].forEach((value, index) => {
+        if(value === 'banana') {
+          return; // Skip 'banana'
+        } else {
+          console.log(value, index);}
+      });
+
+      let add = function() {
+        console.log(2 + 3);
+      }
+      add();
+      add();
+
+      function runTwice(fun) {
+        console.log('12b');
+        fun();
+        fun();
+      }
+
+      runTwice(add);
+
+     const updateTitle = function() {
+      if(document.querySelector('.title').innerText != 'App' || count === 0) {
+        document.querySelector('.title').innerText = 'App';
+      } else {
+        document.querySelector('.title').innerText = `(${count}) new messages`;
+      }
+
+      setTimeout(updateTitle, 2000);
+    }
+
+    updateTitle();
+
+    const regularFunction = function(param, param2) {
+      console.log('This is a regular function');
+      return 5;
+    }
+
+    const arrowFunction = (param, param2) => {
+      console.log('This is an arrow function');
+      return 5;
+    }
+    arrowFunction();
+
+    const singleParamArrowFunction = param => {
+      console.log(param + 1);
+    }
+    singleParamArrowFunction(3);
+
+    //One Line arrow function implicit return
+    const oneLine = () =>  2 + 3;
+    console.log(oneLine());
+
+    const object2 = {
+      method: () => {
+        console.log(this);
+      },
+      //Shorthand method definition
+      method(){
+        console.log(this);
+      }
+    }*/
+    </script>
+  </body>
+</html>

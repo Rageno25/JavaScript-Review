@@ -1,0 +1,70 @@
+<html>
+	<head>
+        <title>Cart Qty</title>
+	</head>
+	<body>
+        <p>Cart Quantity</p>
+        <button onclick="
+            console.log('Cart Qty: ' + cartQty);
+        ">Show Qty</button>
+        <p>
+        <button onclick="
+            processQty(1, 1);
+        ">Add to Cart</button>
+        <button onclick="
+            processQty(2, 1);
+        ">+2</button>
+        <button onclick="
+            processQty(3, 1);
+        ">+3</button>
+        <button onclick="
+            processQty(4, 1);
+        ">+4</button>
+        <button onclick="
+            processQty(5, 1);
+        ">+5</button>
+        </p>
+        <p>
+        <button onclick="
+            processQty(-1, 2);
+        ">Remove from Cart</button>
+        <button onclick="
+            processQty(-2, 2);
+        ">-2</button>
+        <button onclick="
+            processQty(-3, 2);
+        ">-3</button>
+        <button onclick="
+            processQty(-4, 2);
+        ">-4</button>
+        <button onclick="
+            processQty(-5, 2);
+        ">-5</button>
+        </p>
+        <p>
+        <button onclick="
+            cartQty = 0;
+            document.querySelector('.cart-qty').textContent = `Cart Qty: ${cartQty}`;
+        ">Reset Cart</button>
+        </p>
+        <p class="cart-qty"></p>
+        <script>
+            let cartQty = 0;
+            const maxValue = 10;
+            const minValue = 0;
+
+            function processQty(p1, p2) {
+                if(p2 === 1 && cartQty  + p1 > maxValue) {
+                    return alert('The cart is full');
+                } 
+
+                if (p2 === 2 && cartQty + p1 < minValue) {
+                    return alert('Not enough items in cart.');
+                } 
+
+                cartQty += p1;
+                document.querySelector('.cart-qty').textContent = `Cart Qty: ${cartQty}`;
+            }
+        </script>
+	</body>
+</html>

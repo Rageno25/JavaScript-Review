@@ -1,0 +1,117 @@
+<html>
+    <head>
+        <title>DOM</title>
+        <style>
+            .subscribe-button{
+                background-color: black;
+                color: white;
+                border: none;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                padding-left: 15px;
+                padding-right: 15px;
+                border-radius: 50px;
+                font-weight: 700;
+                cursor: pointer;
+                margin-bottom: 35px;
+            }
+
+            .is-subscribed{
+                background-color: rgb(240, 240, 240);
+                color: black;
+            }
+
+            .calculate-button{
+                background-color: green;
+                color: white;
+                border: none;
+                padding-top: 12px;
+                padding-bottom: 12px;
+                padding-left: 15px;
+                padding-right: 15px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+
+            .input-control{
+                padding-top: 10px;
+                padding-bottom: 10px;
+                padding-left: 10px;
+                padding-right: 10px;
+                font-size: 15px;
+            }
+
+            p{
+                font-family: Arial;
+                display: block;
+                margin-block-start: 1em;
+                margin-block-end: 1em;
+                margin-inline-start: 0px;
+                margin-inline-end: 0px;
+                unicode-bidi: isolate;
+            }
+
+            a{
+                font-family: Arial;
+            }
+
+            .is-error{
+                color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <p>YouTube Subscribe Button</p>
+        <p><button class="subscribe-button" onclick="
+            subscribeEvent();
+        ">Subscribe</button></p>
+        <p>Amazon Shipping Calculator</p>
+        <p>Orders under $40 = +$10 shipping.</p>
+        <p>Orders over $40 = FREE shipping.</p>
+        <input type="number" placeholder="Cost of order" class="input-control" onkeydown="
+            isEnterKeyPressed(event);
+        ">
+        <button class="calculate-button" onclick="calculateCost()">Calculate</button>
+        <p class="total-label"></p>
+        <p>Rock Paper Scissors</p>
+        <a class="rps-button" href=".\09-rps.html"
+        ">Click here</a>
+        <script>
+            function isEnterKeyPressed(event){
+                if(event.key === 'Enter') 
+                    calculateCost()
+            }
+
+            function subscribeEvent(){
+                const subscribeElem = document.querySelector('.subscribe-button');
+                if(subscribeElem.innerText === 'Subscribe'){
+                    subscribeElem.innerHTML = 'Subscribed' 
+                    subscribeElem.classList.add('is-subscribed');
+                } else {
+                    subscribeElem.innerHTML = 'Subscribe'
+                    subscribeElem.classList.remove('is-subscribed');
+                }
+            }
+            
+            function callRPS(){
+                const buttonElement = document.querySelector('.rps-button');
+            }
+
+            function calculateCost(){
+                const inputElement = document.querySelector('.input-control');
+                const labelElement = document.querySelector('.total-label');
+                
+                const value = Number(inputElement.value);
+
+                if(value < 0){
+                    labelElement.textContent = 'Error: cost cannot be less than $0';
+                    labelElement.classList.add('is-error');
+                    return;
+                }
+
+                labelElement.classList.remove('is-error');
+                labelElement.textContent = value < 40 ? `$${value + 10}` : `$${value}`;
+            }
+        </script>
+    </body>
+</html>

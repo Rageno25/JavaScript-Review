@@ -1,0 +1,41 @@
+div {
+    unicode-bidi: isolate;
+}
+
+body {
+    font-family: Arial;
+    padding-bottom: 100px;
+}
+
+.todo-row {
+    display: grid;
+    grid-template-columns: 200px 150px 100px;
+    align-items: center;
+    column-gap: 10px;
+    margin-bottom: 10px;
+}
+
+.loop-list-last  {
+    align-items: stretch;
+}
+
+.todo3-input , .todo3-date {
+    font-size: 15px;
+    padding: 6px;
+}
+
+.add-button, .delete-button {
+    color: white;
+    border: none;
+    font-size: 15px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.add-button {
+    background-color: green;
+}
+
+.delete-button {
+    background-color: darkred;
+}

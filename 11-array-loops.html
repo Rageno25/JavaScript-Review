@@ -1,0 +1,51 @@
+<html>
+    <header>
+        <title>Array and Loops</title>
+    </header>
+    <body>
+
+        <script>
+            const array = [10, 20, 30];
+            console.log(array);
+            console.log(array[0]);
+
+            array.push(50);
+            console.log(array);
+            array.splice(0, 1);
+            console.log(array);
+
+            console.log(array.length);
+
+            const nums = ['lion', 20, 30];
+
+            nums[array.length - 1] = 99;
+            console.log(nums);
+
+            console.log(`${nums[0]} : ${nums[0].length}`);
+            console.log(nums);
+
+            //Arrays are also references 
+            //Refers to Computer Memory locations
+
+            const array1 = [1, 2, 3];
+            const array2 = array1;
+            array2.push(4);
+            //Array1 will also be updated because we copied the memory location
+            //Not the contents
+            console.log(array1);
+            console.log(array2);
+
+            const array3 = [1,2,3];
+            //Slice copies the contents, not the memory location
+            const array4 = array3.slice();
+            array4.push(4);
+            console.log(array3);
+            console.log(array4);
+
+            //Destructuring
+            const [firstValue, secondValue, thirdValue] = [1, 2, 3];
+
+            array4.f
+        </script>
+    </body>
+</html>

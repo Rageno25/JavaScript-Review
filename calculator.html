@@ -1,0 +1,100 @@
+<html>
+    <head>
+        <title>Calculator</title>
+    </head>
+    <body>
+        <p>Calculator</p>
+        <p>
+            <button onclick="
+                labelElement.textContent = addToString(1);
+            ">1</button>
+            <button onclick="
+                labelElement.textContent = addToString(2);
+            ">2</button>
+            <button onclick="
+                labelElement.textContent = addToString(3);
+            ">3</button>
+            <button onclick="
+                labelElement.textContent = addToString('+');
+            ">+</button>
+        </p>
+        <p>
+            <button onclick="
+                labelElement.textContent = addToString(4);
+            ">4</button>
+            <button onclick="
+                labelElement.textContent = addToString(5);
+            ">5</button>
+            <button onclick="
+                labelElement.textContent = addToString(6);
+            ">6</button>
+            <button onclick="
+                labelElement.textContent = addToString('-');
+            ">-</button>
+        </p>
+        <p>
+            <button onclick="
+                labelElement.textContent = addToString(7);
+            ">7</button>
+            <button onclick="
+                labelElement.textContent = addToString(8);
+            ">8</button>
+            <button onclick="
+                labelElement.textContent = addToString(9);
+            ">9</button>
+            <button onclick="
+                labelElement.textContent = addToString('*');
+            ">*</button>
+        </p>
+        <p>
+            <button onclick="
+                labelElement.textContent = addToString(0);
+            ">0</button>
+            <button onclick="
+                labelElement.textContent = addToString('.');
+            ">.</button>
+            <button onclick="
+                labelElement.textContent = addToString('=');             
+            ">=</button>
+            <button onclick="
+                labelElement.textContent = addToString('/');
+            ">/</button>
+        </p>
+        <p>
+            <button onclick="
+                labelElement.textContent = addToString('Clear');
+            ">Clear</button>
+        </p>
+        <p class="input-label"></p>
+        <script>
+            let calculation = JSON.parse(localStorage.getItem('calculation')) || '';
+            const labelElement = document.querySelector('.input-label');
+            labelElement.textContent = calculation;
+
+            function addToString(input) {
+                if(!input) {
+                    return;
+                }
+
+                if (input === 'Clear') {
+                    localStorage.removeItem('calculation');
+                    return calculation = '';
+                }
+                if(!isNaN(input) || input === '.') {
+                    calculation += input;
+                    localStorage.setItem('calculation', JSON.stringify(calculation));
+                    return calculation
+                } else {
+                    if(input === '=') {
+                        localStorage.removeItem('calculation');
+                        return eval(calculation);
+                    }
+                    calculation += ` ${input} `;
+                    localStorage.setItem('calculation', JSON.stringify(calculation));
+                    return calculation
+                }
+
+            }
+        </script>
+    </body>
+</html>

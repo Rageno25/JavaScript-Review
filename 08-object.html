@@ -1,0 +1,121 @@
+<html>
+    <header>
+        <title>Objects</title>
+    </header>
+    <body>
+
+        <script>
+            const product = {
+                name: 'socks',
+                price: 1090
+            };
+
+            console.log(product);
+            console.log(product.name);
+            console.log(product.price);
+
+            product.name = 'new socks';
+            console.log(product);
+
+            product.newProperty = true;
+            console.log(product);
+
+            delete console.newProperty;
+            console.log(product);
+
+            const product2 = {
+                name: 'shirt',
+                'delivery-time': '1 day',
+                rating: {
+                    stars: 4.5,
+                    count: 87
+                },
+                fun : function function1(){
+                    console.log('function inside the object');
+                }
+            }
+
+            console.log(product2['name']);
+            console.log(product2['delivery-time']);
+            console.log(product2.rating.stars);
+            console.log(product2.rating.count);
+            product2.fun();
+
+            console.log(JSON.stringify(product2));
+            const jsonString = JSON.stringify(product2)
+            console.log(JSON.parse(jsonString));
+
+            const object3 = {
+                message: 'Good job!',
+                price: 799
+            };
+            //Saving the message to a const variable 
+            //const message = object3.message;
+
+            //Destructuring the object
+            const { message, price } = object3;
+            console.log(message);
+            console.log(price);
+
+            const object4 = {
+                //message: message
+                //Shorthand Member Declaration
+                message,
+                /*method: function function1(){
+                    console.log('method');
+                }*/
+                //Shorthand Method Declaration Synthax
+                method() {
+                    console.log('method');
+                }
+            };
+            console.log(object4);
+            object4.method();
+
+            const product1 = {
+                name: 'Basketball',
+                price: 2095
+            };
+            console.log(product1);
+            product1.price += 500;
+            console.log(product1);
+            product1['delivery-time'] = '3 days';
+            console.log(product1);
+
+            const product3 = {
+                name: 'Plates',
+                price: 800
+            };
+
+            function comparePrice(product1, product2){
+                if(product1.price > product2.price){
+                    return product2.name;
+                } else {
+                    return product1.name;
+                }
+            }
+
+            console.log(comparePrice(product1, product3));
+            console.log(comparePrice(product1, product));
+            console.log(comparePrice(product, product3));
+
+            function isSameProduct(product1, product2){
+                if(product1.price === product2.price){
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+
+            const product4 = product3;
+
+            console.log(isSameProduct(product1, product1));
+            console.log(isSameProduct(product1, product));
+            console.log(isSameProduct(product4, product3));
+
+            console.log('Good Morning'.toLocaleLowerCase());
+
+            console.log('test'.repeat(2));
+        </script>
+    </body>
+</html>

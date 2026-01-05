@@ -1,0 +1,104 @@
+<html>
+    <head>
+        <title>Functions</title>
+    </head>
+    <body>
+        <button onclick="
+            greet();
+        ">No name</button>
+        <button onclick="
+            greet('Mark');
+            console.log(value);
+        ">With name</button>
+        <button onclick="
+            let value = askUserInput();
+            console.log(convertTemp(value, 'C'));
+            console.log(convertTemp(value, 'F'));
+        ">Temperature Test</button>
+        <button onclick="
+            let length = askUserInput();
+            let from = askUserInput(); 
+            let to = askUserInput();
+            console.log(convertLength(length, from, to));
+        ">Convert Distance</button>
+        <script>
+            function greet(name = null){
+                /*If I need to check for falsy content,
+                  I can just use the Not Indicator (!)
+                  to identify it using the variable.
+                */
+                if(!name) {
+                    console.log('Hi there!');
+                    return;
+                }
+                console.log(`Hello! ${name}`);
+            }
+
+            function askUserInput(){
+                return prompt('Input a value: ');
+            }
+
+            function convertToFahrenheit(celsius){
+                return (celsius * 9 / 5) + 32;
+            }
+
+            function convertToCelsius(fahrenheit){
+                return (fahrenheit - 32) * 5 / 9
+            }
+
+            function convertTemp(degrees, unit){
+                if(!unit){
+                    console.log('Input a unit.');
+                    return;
+                }
+
+                if(unit === 'C'){
+                    return convertToCelsius(degrees) + 'C';
+                } else {
+                    return convertToFahrenheit(degrees) + 'F';
+                }
+            }
+
+            function convertLength(length, from, to){
+                const milesToKM = 1.6;
+                const milesToFeet = 5280;
+                const kmToFeet = 3281;
+
+                if(!length || !from || !to){
+                    console.log('Input parameters');
+                    return;
+                }
+
+                if(from === 'km'){
+                    if (to === 'miles') {
+                        return length / milesToKM + to;
+                    } else if (to === 'ft') {
+                        return length * kmToFeet + to;
+                    } else {
+                        return length + to;
+                    }
+                } else if (from === 'miles') {
+                    if (to === 'km') {
+                        return length * milesToKM + to;
+                    } else if (to === 'ft') {
+                        return length * milesToFeet + to;
+                    } else {
+                        return length + to;
+                    }
+                } else if (from === 'ft') {
+                    if (to === 'km') {
+                        return lenth / kmToFeet + to;
+                    } else if (to === 'miles') {
+                        return length / milesToFeet + to;
+                    } else {
+                        return lenth + to;
+                    }
+                } else {
+                    return `Invalid unit: ${to}`;
+                }
+
+
+            }
+        </script>
+    </body>
+</html>

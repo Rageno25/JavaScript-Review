@@ -1,0 +1,41 @@
+<html>
+    <head>
+        <title>Coin Flip</title>
+    </head>
+    <body>
+        <button onclick="
+            playGuess('heads');
+            ">
+            heads
+        </button>
+        <button onclick="
+            playGuess('tails');
+            ">
+            tails
+        </button>
+        <script>
+            const scores = JSON.parse(localStorage.getItem('scores')) || {
+                wins: 0,
+                losses: 0
+            }
+
+            function playGuess(guess){
+                let randomNumber = Math.random();
+                let coinResult = 'heads';
+
+                randomNumber > 1/2 ? coinResult = 'tails' : coinResult = 'heads';
+
+                if(guess === coinResult) {
+                    scores.wins++;
+                    alert(`You win! \nWins: ${scores.wins}, Losses: ${scores.losses}`);
+                } else {
+                    scores.losses++;
+                    alert(`You lost. \nWins: ${scores.wins}, Losses: ${scores.losses}`);
+                }
+                localStorage.setItem('scores', JSON.stringify(scores));
+            }
+          
+            
+        </script>
+    </body>
+</html>
